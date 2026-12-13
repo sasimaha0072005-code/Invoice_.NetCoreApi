@@ -64,7 +64,8 @@ public class CustomerRepositories : ICustomerRepository
             @Country,
             @ZipCode,
             @GstNo,
-@IsActive",
+            @IsActive,
+            @IsDeleted",
 
             new SqlParameter("@Id", entity.Id),
             new SqlParameter("@CustomerCode", entity.CustomerCode),
@@ -79,7 +80,8 @@ public class CustomerRepositories : ICustomerRepository
             new SqlParameter("@Country", (object?)entity.Country ?? DBNull.Value),
             new SqlParameter("@ZipCode", (object?)entity.ZipCode ?? DBNull.Value),
            new SqlParameter("@GstNo", (object?)entity.GstNo ?? DBNull.Value),
-           new SqlParameter("@IsActive", (object?)entity.IsActive ?? DBNull.Value)
+           new SqlParameter("@IsActive", entity.IsActive),
+           new SqlParameter("@IsDeleted", entity.IsDeleted)
 
             );
         return affectedRows > 0;

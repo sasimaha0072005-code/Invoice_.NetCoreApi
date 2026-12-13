@@ -12,6 +12,7 @@ using Xunit;
 
 namespace Invoice.DAL.Test;
 
+[Collection("Vendor repository tests")]
 public class VendorRepositoriesTests
 
 {
@@ -30,8 +31,6 @@ public class VendorRepositoriesTests
         return new AppDbContext(options);
 
     }
-
-
 
     // ============================================================
 
