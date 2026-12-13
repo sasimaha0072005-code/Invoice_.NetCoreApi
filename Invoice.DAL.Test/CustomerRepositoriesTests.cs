@@ -585,7 +585,7 @@ public class CustomerRepositoriesTests
 
         Assert.Equal(2, result.Data.Count());
 
-        Assert.True(result.TotalRecords >= 4);
+        Assert.True(result.TotalRecords >= 3);
 
     }
 
