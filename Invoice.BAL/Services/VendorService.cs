@@ -45,7 +45,8 @@ namespace Invoice.BAL.Services
             string? MobileNo,
             string? City,
             int PageNumber,
-            int PageSize)
+            int PageSize,
+            bool? IsActive)
         {
             var result = await _repository.GetAllPagedAsync(
                 VendorCode,
@@ -53,7 +54,8 @@ namespace Invoice.BAL.Services
                 MobileNo,
                 City,
                 PageNumber,
-                PageSize);
+                PageSize,
+                IsActive);
 
             return new PagedResultDto<VendorDto>
             {

@@ -44,10 +44,11 @@ public class CustomerService : ICustomerService
         string? MobileNo,
         string? City,
         int PageNumber,
-        int PageSize)
+        int PageSize,
+        bool? IsActive)
     {
         var result = await _repository.GetAllPagedAsync(CustomerCode, CustomerName, MobileNo, City,
-            PageNumber, PageSize);
+            PageNumber, PageSize,IsActive);
         return new PagedResultDto<CustomerDto>
         {
             Data = _mapper.Map<IEnumerable<CustomerDto>>(result.Data),

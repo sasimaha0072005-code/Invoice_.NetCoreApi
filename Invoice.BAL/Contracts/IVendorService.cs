@@ -26,7 +26,9 @@ namespace Invoice.BAL.Contracts
 
             int pageNumber,
 
-            int pageSize);
+            int pageSize,
+
+             bool? IsActive);
 
     }
 }

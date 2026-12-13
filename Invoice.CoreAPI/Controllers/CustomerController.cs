@@ -269,7 +269,8 @@ public class CustomerController : ControllerBase
         string? MobileNo,
         string? City,
         int pageNumber = 1,
-        int pageSize = 10)
+        int pageSize = 10,
+        bool? isActive = null)
     {
         try
         {
@@ -279,7 +280,8 @@ public class CustomerController : ControllerBase
                 MobileNo,
                 City,
                 pageNumber,
-                pageSize);
+                pageSize,
+                isActive);
 
             return Ok(new ApiResponse<PagedResultDto<CustomerDto>>
             {

@@ -559,7 +559,8 @@ public class CustomerControllerTests
                 "111",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(pagedResult);
 
         // Act
@@ -599,7 +600,8 @@ public class CustomerControllerTests
                 "111",
                 "Chennai",
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 
@@ -621,7 +623,8 @@ public class CustomerControllerTests
                 null,
                 null,
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(pagedResult);
 
         // Act
@@ -649,7 +652,8 @@ public class CustomerControllerTests
                 null,
                 null,
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 
@@ -665,7 +669,8 @@ public class CustomerControllerTests
                 "111",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ThrowsAsync(new Exception("Paging failed"));
 
         // Act

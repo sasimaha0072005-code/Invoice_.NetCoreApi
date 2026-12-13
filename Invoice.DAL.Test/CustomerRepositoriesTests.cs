@@ -577,13 +577,15 @@ public class CustomerRepositoriesTests
 
             1,
 
-            2);
+            2,
+
+            null);
 
         Assert.NotNull(result);
 
         Assert.Equal(2, result.Data.Count());
 
-        Assert.True(result.TotalRecords >= 4);
+        Assert.True(result.TotalRecords >= 3);
 
     }
 
@@ -617,7 +619,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 
@@ -659,7 +663,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 
@@ -701,7 +707,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 

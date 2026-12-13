@@ -228,11 +228,34 @@ builder.Services.AddScoped<IStockService, StockServiceEFSp>();
 // ============================================================
 builder.Services.AddScoped<IMasterCountService, MasterCountService>();
 
+//=============================================================
+//  PDF Report Service
+//=============================================================
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+builder.Services.AddSingleton<IDocumentPdfService, DocumentPdfService>();
+builder.Services.AddScoped<IDocumentPrintService, DocumentPrintService>();
+
+
 // ============================================================
 
 // Swagger
 
 // ============================================================
+
+
+var AllowAngular = "_allowAngular";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: AllowAngular,
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
+builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -426,6 +449,8 @@ app.UseSwaggerUI(options =>
 
 });
 
+
+app.UseCors(AllowAngular);
 
 // ============================================================
 

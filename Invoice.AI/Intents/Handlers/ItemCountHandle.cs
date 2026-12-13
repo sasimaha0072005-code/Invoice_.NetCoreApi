@@ -3,10 +3,10 @@ using Invoice.AI.Models;
 
 namespace Invoice.AI.Intents.Handlers;
 
-public sealed class ItemCountHandle : IIntentHandler
+public sealed class ItemCountHandler : IIntentHandler
 {
     private readonly IMasterDataQueryService _data;
-    public ItemCountHandle(IMasterDataQueryService data) => _data = data;
+    public ItemCountHandler(IMasterDataQueryService data) => _data = data;
 
     public string IntentName => IntentNames.ItemCount;
 

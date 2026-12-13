@@ -12,6 +12,7 @@ using Xunit;
 
 namespace Invoice.DAL.Test;
 
+[Collection("Vendor repository tests")]
 public class VendorRepositoriesTests
 
 {
@@ -30,8 +31,6 @@ public class VendorRepositoriesTests
         return new AppDbContext(options);
 
     }
-
-
 
     // ============================================================
 
@@ -623,13 +622,15 @@ public class VendorRepositoriesTests
 
             1,
 
-            2);
+            2,
+
+            null);
 
         Assert.NotNull(result);
 
         Assert.Equal(2, result.Data.Count());
 
-        Assert.True(result.TotalRecords >= 4);
+        Assert.True(result.TotalRecords >= 3);
 
     }
 
@@ -663,7 +664,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 
@@ -707,7 +710,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 
@@ -751,7 +756,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 

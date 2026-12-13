@@ -179,7 +179,8 @@ public class CustomerServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(
                 new PagedResultDto<CustomerEntity>
                 {
@@ -199,7 +200,8 @@ public class CustomerServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10);
+                 10,
+                 null);
 
         // Assert
         Assert.Equal(12, result.TotalRecords);
@@ -212,7 +214,8 @@ public class CustomerServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 }
