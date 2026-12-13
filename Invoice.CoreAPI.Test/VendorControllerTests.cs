@@ -417,7 +417,8 @@ public class VendorControllerTests
                 "9876543210",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(pagedResult);
 
         // Act
@@ -441,7 +442,8 @@ public class VendorControllerTests
                 "9876543210",
                 "Chennai",
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 
@@ -462,7 +464,8 @@ public class VendorControllerTests
                 null,
                 null,
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(pagedResult);
 
         // Act
@@ -484,7 +487,8 @@ public class VendorControllerTests
                 null,
                 null,
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 
@@ -499,7 +503,8 @@ public class VendorControllerTests
                 "9876543210",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ThrowsAsync(new Exception("Database error"));
 
         // Act
@@ -523,7 +528,8 @@ public class VendorControllerTests
                 "9876543210",
                 "Chennai",
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 }

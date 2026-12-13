@@ -64,8 +64,7 @@ public class CustomerRepositories : ICustomerRepository
             @Country,
             @ZipCode,
             @GstNo,
-            @IsDeleted,
-             @IsActive",
+@IsActive",
 
             new SqlParameter("@Id", entity.Id),
             new SqlParameter("@CustomerCode", entity.CustomerCode),
@@ -79,9 +78,9 @@ public class CustomerRepositories : ICustomerRepository
             new SqlParameter("@State", (object?)entity.State ?? DBNull.Value),
             new SqlParameter("@Country", (object?)entity.Country ?? DBNull.Value),
             new SqlParameter("@ZipCode", (object?)entity.ZipCode ?? DBNull.Value),
-            new SqlParameter("@GstNo", (object?)entity.GstNo ?? DBNull.Value),
-            new SqlParameter("@IsDeleted", entity.IsDeleted),
-            new SqlParameter("@IsActive", entity.IsActive)
+           new SqlParameter("@GstNo", (object?)entity.GstNo ?? DBNull.Value),
+           new SqlParameter("@IsActive", (object?)entity.IsActive ?? DBNull.Value)
+
             );
         return affectedRows > 0;
     }
@@ -114,7 +113,8 @@ public class CustomerRepositories : ICustomerRepository
         string? MobileNo,
         string? City,
         int PageNumber,
-        int PageSize)
+        int PageSize,
+        bool? IsActive)
     {
         using (var connection = _dbContext.Database.GetDbConnection())
         {
@@ -128,6 +128,10 @@ public class CustomerRepositories : ICustomerRepository
             command.Parameters.Add(new SqlParameter("@City", (object?)City ?? DBNull.Value));
             command.Parameters.Add(new SqlParameter("@PageNumber", PageNumber));
             command.Parameters.Add(new SqlParameter("@PageSize", PageSize));
+            if (IsActive.HasValue)
+            {
+                command.Parameters.Add(new SqlParameter("@IsActive", IsActive.Value));
+            }
 
             using var reader = await command.ExecuteReaderAsync();
             var customers = new List<CustomerEntity>();

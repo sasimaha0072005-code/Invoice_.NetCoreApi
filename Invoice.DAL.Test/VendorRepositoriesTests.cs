@@ -623,7 +623,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            2);
+            2,
+
+            null);
 
         Assert.NotNull(result);
 
@@ -663,7 +665,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 
@@ -707,7 +711,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 
@@ -751,7 +757,9 @@ public class VendorRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var vendors = result.Data.ToList();
 

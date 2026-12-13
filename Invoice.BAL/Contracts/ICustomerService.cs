@@ -15,6 +15,7 @@ namespace Invoice.BAL.Contracts
             string? MobileNo,
             string? City,
             int PageNumber,
-            int PageSize);
+            int PageSize,
+            bool? IsActive);
     }
 }

@@ -577,7 +577,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            2);
+            2,
+
+            null);
 
         Assert.NotNull(result);
 
@@ -617,7 +619,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 
@@ -659,7 +663,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 
@@ -701,7 +707,9 @@ public class CustomerRepositoriesTests
 
             1,
 
-            10);
+            10,
+
+            null);
 
         var customers = result.Data.ToList();
 

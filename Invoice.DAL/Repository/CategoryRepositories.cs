@@ -172,6 +172,7 @@ public class CategoryRepositories : ICategoryRepository
     public async Task<PagedResultDto<CategoryEntity>> GetAllPagedAsync(
 string? Code,
 string? Name,
+bool? IsActive,
 int pageNumber,
 int pageSize)
 
@@ -192,6 +193,8 @@ int pageSize)
             command.Parameters.Add(new SqlParameter("@Code", (object?)Code ?? DBNull.Value));
 
             command.Parameters.Add(new SqlParameter("@Name", (object?)Name ?? DBNull.Value));
+
+            command.Parameters.Add(new SqlParameter("@IsActive", (object?)IsActive ?? DBNull.Value));
 
             command.Parameters.Add(new SqlParameter("@PageNumber", pageNumber));
 

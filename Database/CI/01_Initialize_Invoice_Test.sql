@@ -408,7 +408,8 @@ CREATE OR ALTER PROCEDURE dbo.sp_Customer_GetPaged
     @MobileNo NVARCHAR(20) = NULL,
     @City NVARCHAR(100) = NULL,
     @PageNumber INT = 1,
-    @PageSize INT = 10
+    @PageSize INT = 10,
+    @IsActive BIT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -456,6 +457,8 @@ BEGIN
         AND
         (@City IS NULL
             OR City LIKE '%' + @City + '%')
+        AND
+        (@IsActive IS NULL OR IsActive = @IsActive)
     ORDER BY Id ASC
     OFFSET @Offset ROWS
     FETCH NEXT @PageSize ROWS ONLY;
@@ -473,7 +476,9 @@ BEGIN
             OR MobileNo LIKE '%' + @MobileNo + '%')
         AND
         (@City IS NULL
-            OR City LIKE '%' + @City + '%');
+            OR City LIKE '%' + @City + '%')
+        AND
+        (@IsActive IS NULL OR IsActive = @IsActive);
 END
 GO
 
@@ -1561,7 +1566,8 @@ CREATE OR ALTER PROCEDURE dbo.sp_Vendor_GetPaged
     @MobileNo NVARCHAR(20) = NULL,
     @City NVARCHAR(100) = NULL,
     @PageNumber INT = 1,
-    @PageSize INT = 10
+    @PageSize INT = 10,
+    @IsActive BIT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -1608,6 +1614,8 @@ BEGIN
         AND
         (@City IS NULL
             OR City LIKE '%' + @City + '%')
+        AND
+        (@IsActive IS NULL OR IsActive = @IsActive)
     ORDER BY Id ASC
     OFFSET @Offset ROWS
     FETCH NEXT @PageSize ROWS ONLY;
@@ -1626,7 +1634,9 @@ BEGIN
             OR MobileNo LIKE '%' + @MobileNo + '%')
         AND
         (@City IS NULL
-            OR City LIKE '%' + @City + '%');
+            OR City LIKE '%' + @City + '%')
+        AND
+        (@IsActive IS NULL OR IsActive = @IsActive);
 END
 GO
 

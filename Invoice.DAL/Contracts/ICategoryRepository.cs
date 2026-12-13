@@ -18,6 +18,8 @@ public interface ICategoryRepository
 
     string? Name,
 
+    bool? IsActive,
+
     int pageNumber,
 
     int pageSize);

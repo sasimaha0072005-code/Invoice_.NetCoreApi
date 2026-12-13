@@ -64,8 +64,9 @@ public class VendorRepositories : IVendorRepository
         @Country,
         @ZipCode,
         @GstNo,
-@IsDeleted,
-        @IsActive",
+@IsActive,
+@IsDeleted",
+
 
             new SqlParameter("@Id", entity.Id),
             new SqlParameter("@VendorCode", entity.VendorCode),
@@ -80,8 +81,10 @@ public class VendorRepositories : IVendorRepository
             new SqlParameter("@Country", (object?)entity.Country ?? DBNull.Value),
             new SqlParameter("@ZipCode", (object?)entity.ZipCode ?? DBNull.Value),
             new SqlParameter("@GstNo", (object?)entity.GstNo ?? DBNull.Value),
-            new SqlParameter("@IsDeleted", entity.IsDeleted),
-        new SqlParameter("@IsActive", entity.IsActive));
+          new SqlParameter("@IsActive", entity.IsActive),
+ new SqlParameter("@IsDeleted", entity.IsDeleted));
+
+
 
         return affectedRows > 0;
     }
@@ -115,7 +118,8 @@ public class VendorRepositories : IVendorRepository
     string? MobileNo,
     string? City,
     int PageNumber,
-    int PageSize)
+    int PageSize,
+    bool? IsActive)
     {
         using var connection = _dbContext.Database.GetDbConnection();
 
@@ -132,6 +136,10 @@ public class VendorRepositories : IVendorRepository
         command.Parameters.Add(new SqlParameter("@City", (object?)City ?? DBNull.Value));
         command.Parameters.Add(new SqlParameter("@PageNumber", PageNumber));
         command.Parameters.Add(new SqlParameter("@PageSize", PageSize));
+        if (IsActive.HasValue)
+        {
+            command.Parameters.Add(new SqlParameter("@IsActive", IsActive.Value));
+        }
 
         using var reader = await command.ExecuteReaderAsync();
 

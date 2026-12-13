@@ -15,6 +15,7 @@ public interface IVendorRepository
         string? MobileNo,
         string? City,
         int pageNumber,
-        int pageSize);
+        int pageSize,
+        bool? IsActive);
     Task<int> GetVendorCountAsync(bool? activeOnly);
 }

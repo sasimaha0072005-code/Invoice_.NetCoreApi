@@ -39,7 +39,7 @@ public static class ServiceCollectionExtensions
         // One handler per business question type. Add a new line here to teach the AI something new.
         services.AddScoped<IIntentHandler, CategoryItemCountHandler>();
         services.AddScoped<IIntentHandler, CategoryCountHandler>();
-        services.AddScoped<IIntentHandler, ItemCountHandle>();
+        services.AddScoped<IIntentHandler, ItemCountHandler>();
         services.AddScoped<IIntentHandler, CustomerCountHandler>();
         services.AddScoped<IIntentHandler, CustomerCountByCityHandler>();
         services.AddScoped<IIntentHandler, CustomerCountAllCitiesHandler>();

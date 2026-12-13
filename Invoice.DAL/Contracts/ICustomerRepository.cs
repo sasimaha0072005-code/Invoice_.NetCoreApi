@@ -15,7 +15,8 @@ public interface ICustomerRepository
     string? MobileNo,
     string? City,
     int PageNumber,
-    int PageSize);
+    int PageSize,
+        bool? IsActive);
     Task<int> GetCustomerCountAsync(bool? activeOnly);
 
 }

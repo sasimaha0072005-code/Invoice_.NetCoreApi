@@ -203,7 +203,8 @@ public class VendorServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10))
+                 10,
+                 null))
             .ReturnsAsync(
                 new PagedResultDto<VendorEntity>
                 {
@@ -223,7 +224,8 @@ public class VendorServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10);
+                 10,
+                 null);
 
         // Assert
         Assert.Equal(15, result.TotalRecords);
@@ -236,7 +238,8 @@ public class VendorServiceTests
                 "9999999999",
                 "Chennai",
                 1,
-                10),
+                 10,
+                 null),
             Times.Once);
     }
 }
